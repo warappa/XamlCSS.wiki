@@ -1,12 +1,11 @@
-Welcome to the XamlCSS wiki!
-
-# Steps to get started
+## Initialize
 Call `Css.Initialize()` somewhere in your startup code, i.e. in the MainPage-constructor 
 Depending on the platform `Css` can be
 * `XamlCSS.XamarinForms.Css`
 * `XamlCSS.WPF.Css`
 * `XamlCSS.UWP.Css`
 
+## Define Style as CSS
 Next define a css as a string, like
 ```csharp
 this.CssStyle = @"
@@ -17,13 +16,15 @@ Button
 ";
 ```
 
-Then parse the style and apply it to a root element:
+## Create and Apply Stylesheet
+Then parse the style into a stylesheet and apply it to a root element:
 ```csharp
-var sheet = XamlCSS.CssParsing.CssParser.Parse(this.CssStyle);
+var stylesheet = XamlCSS.CssParsing.CssParser.Parse(this.CssStyle);
 
-Css.SetStyleSheet(this, sheet);
+Css.SetStyleSheet(this, stylesheet);
 ```
 
+## Example MainPage
 The whole class looks like this
 ```csharp
 using Xamarin.Forms;
@@ -39,9 +40,9 @@ namespace App
 
             Css.Initialize();
 
-            var sheet = XamlCSS.CssParsing.CssParser.Parse(currentStyle);
+            var stylesheet = XamlCSS.CssParsing.CssParser.Parse(currentStyle);
 
-            Css.SetStyleSheet(this, sheet);
+            Css.SetStyleSheet(this, stylesheet);
         }
 
         public string currentStyle = @"
