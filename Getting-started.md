@@ -17,12 +17,16 @@ Button
 ```
 
 ## Create and Apply Stylesheet
+### Per Code
 Then parse the style into a stylesheet and apply it to a root element:
 ```csharp
 var stylesheet = XamlCSS.CssParsing.CssParser.Parse(this.CssStyle);
 
 Css.SetStyleSheet(this, stylesheet);
 ```
+
+### Per XAML
+(...)
 
 ## Example MainPage
 The whole class looks like this
