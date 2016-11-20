@@ -21,12 +21,4 @@ Styling Xaml-applications has always been difficult and verbose compared to styl
 Css is far more lightweight, concise and versatile than existing Xaml-styling.
 This project brings these features of css to Xaml!
 
-Platforms
----
-It's available for the following Xaml platforms:
-* **Xamarin.Forms**  
-Android, Windows 8/8.1, Windows Phone 8/8.1, Universal Windows Platform, iOS (_untested, as I have no acces to apples_))
-* **WPF**
-* **Universal Windows Platform**
-
 **[Getting Started](https://github.com/warappa/XamlCSS/wiki/Getting-started)**
