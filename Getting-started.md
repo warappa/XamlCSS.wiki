@@ -1,7 +1,7 @@
 ## Install
 Go to NuGet and install the appropriate flavor of XamlCSS:
 https://www.nuget.org/packages/XamlCSS.XamarinForms/
-https://www.nuget.org/packages/XamlCSS.WPF/
+https://www.nuget.org/packages/XamlCSS.WPF/  
 https://www.nuget.org/packages/XamlCSS.UWP/
 
 ## Initialize
