@@ -9,9 +9,21 @@ Depending on the platform `Css` can be
 Next define a css as a string, like
 ```csharp
 this.CssStyle = @"
+t
+{
+    BackgroundColor: Red;
+    FontSize: 25;
+    WidthRequest: 200;
+}
+Label
+{
+    TextColor: Red;
+    FontSize: 25;
+}
 Button
 {
-    FontSize: 50;
+    TextColor: Blue;
+    BackgroundColor: Black;
 }
 ";
 ```
@@ -26,7 +38,56 @@ Css.SetStyleSheet(this, stylesheet);
 ```
 
 ### Per XAML
-(...)
+I.e in App.xaml:
+
+```xaml
+<?xml version="1.0" encoding="utf-8" ?>
+<Application xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:css="clr-namespace:XamlCSS;assembly=XamlCSS"
+             x:Class="App.App">
+  <Application.Resources>
+    <ResourceDictionary>
+    <css:StyleSheet x:Key="inlineStyle">
+        <css:StyleSheet.Content>
+          .important
+          {
+              BackgroundColor: Red;
+              FontSize: 25;
+              WidthRequest: 200;
+          }
+          Label
+          {
+              TextColor: Red;
+              FontSize: 25;
+          }
+          Button
+          {
+              TextColor: Blue;
+              BackgroundColor: Black;
+          }
+        </css:StyleSheet.Content>
+      </css:StyleSheet>
+    </ResourceDictionary>
+  </Application.Resources>
+</Application>
+```
+
+In page Xaml (i.e. Xamarin.Forms)
+```xaml
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:css="clr-namespace:XamlCSS;assembly=XamlCSS"
+             xmlns:cssXF="clr-namespace:XamlCSS.XamarinForms;assembly=XamlCSS.XamarinForms"
+             xmlns:local="clr-namespace:App2"
+             x:Class="App.MainPage">
+    <StackLayout cssXF:Css.StyleSheet="{StaticResource inlineStyle}">
+        <Button Text="OK"></Button>
+        <Button cssXF:Css.Class="important" Text="Important"></Button>
+    </StackLayout>
+</ContentPage>
+```
 
 ## Example MainPage
 The whole class looks like this
@@ -50,13 +111,23 @@ namespace App
         }
 
         public string currentStyle = @"
+.important
+{
+    BackgroundColor: Red;
+    FontSize: 25;
+    WidthRequest: 200;
+}
+Label
+{
+    TextColor: Red;
+    FontSize: 25;
+}
 Button
 {
-    FontSize: 50;
+    TextColor: Blue;
+    BackgroundColor: Black;
 }
 ";
     }
 }
 ```
-
-Now drop a Button in the xaml-file and see the button having a font-size of 50.
