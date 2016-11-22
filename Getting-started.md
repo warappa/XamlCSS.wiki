@@ -9,7 +9,7 @@ Depending on the platform `Css` can be
 Next define a css as a string, like
 ```csharp
 this.CssStyle = @"
-t
+.important
 {
     BackgroundColor: Red;
     FontSize: 25;
