@@ -5,7 +5,7 @@ TL;DR
 
 Html/Css vs Xaml-Styling
 ---
-Styling Xaml-applications has always been difficult and verbose compared to styling html-pages with css.
+Styling Xaml-applications has always been difficult* and verbose compared to styling html-pages with css.
 
 | Feature | Html/Css | Xaml |
 |:--------|:-----|:-----|
@@ -20,5 +20,7 @@ Styling Xaml-applications has always been difficult and verbose compared to styl
 
 Css is far more **lightweight**, **concise** and **versatile** than existing Xaml-styling.
 This project aims to bring these features of Css to Xaml!
+
+*) Personal view
 
 **[Getting Started](https://github.com/warappa/XamlCSS/wiki/Getting-started)**
