@@ -1,5 +1,11 @@
 Welcome to the XamlCSS wiki!
 
+* https://www.nuget.org/packages/XamlCSS.XamarinForms/2.0.0-pre1
+* https://www.nuget.org/packages/XamlCSS.WPF/2.0.0-pre1
+* https://www.nuget.org/packages/XamlCSS.UWP/2.0.0-pre1
+
+PS: Check out the **new 2.0.0-pre1 prerelease on nuget** to get all the features described below!
+
 * [Why Css for Xaml?](https://github.com/warappa/XamlCSS/wiki/Why-Css-for-Xaml%3F)
 * [Platforms](https://github.com/warappa/XamlCSS/wiki/Platforms)
 * [Getting Started](https://github.com/warappa/XamlCSS/wiki/Getting-started)
