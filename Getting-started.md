@@ -95,7 +95,7 @@ In page Xaml (i.e. Xamarin.Forms)
 </ContentPage>
 ```
 
-## Example MainPage
+## Example App-Class
 The whole class looks like this
 ```csharp
 using Xamarin.Forms;
