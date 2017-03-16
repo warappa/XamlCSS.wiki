@@ -101,15 +101,15 @@ The whole class looks like this
 using Xamarin.Forms;
 using XamlCSS.XamarinForms;
 
-namespace App
+namespace CssApp
 {
-    public partial class MainPage : ContentPage
+    public partial class App : Application
     {
-        public MainPage()
+        public App()
         {
             InitializeComponent();
 
-            Css.Initialize();
+            Css.Initialize(this);
 
             var stylesheet = XamlCSS.CssParsing.CssParser.Parse(currentStyle);
 
