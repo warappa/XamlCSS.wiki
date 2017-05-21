@@ -25,9 +25,9 @@ Selects controls by the `x:Name` attribute.
 <Button x:Name="ButtonNameInXaml">OK</Button>
 ```
 
-By Category ("Class")
+By Role ("Class")
 ---
-A freely choosable name with a meaning (hopefully), i.e. `important`, `warning`, `success`,...
+A freely choosable name with a meaning, i.e. `important`, `warning`, `success`, `primary`, `hidden`,...
 ```css
 .warning
 {
@@ -47,6 +47,18 @@ Spaces mean **"anywhere below"** the **left-hand expression**, i.e. `StackPanel 
 .message-box .footer Button
 {
     Foreground: Red;
+}
+```
+
+2.0.0 also supports an alternative syntax (see [Nested Css Selectors](https://github.com/warappa/XamlCSS/wiki/Nested-Css-Selectors)):
+```css
+.message-box {
+    .footer {
+        Button
+        {
+            Foreground: Red;
+        }
+    }
 }
 ```
 
