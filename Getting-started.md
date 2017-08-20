@@ -4,23 +4,65 @@ https://www.nuget.org/packages/XamlCSS.XamarinForms/
 https://www.nuget.org/packages/XamlCSS.WPF/  
 https://www.nuget.org/packages/XamlCSS.UWP/
 
+**Caution**  
+Ensure that the **version of AngleSharp** is the **_exact_ version** stated on [nuget](https://www.nuget.org/packages/XamlCSS)!
+
 ## Initialize
-Call `Css.Initialize()` somewhere in your startup code, i.e. in the MainPage-constructor 
+Call `Css.Initialize()` somewhere in your startup code, i.e. in the App-constructor 
 Depending on the platform `Css` can be
 * `XamlCSS.XamarinForms.Css`
 * `XamlCSS.WPF.Css`
 * `XamlCSS.UWP.Css`
 
 ### XamarinForms
-You have to specify the root element like the App or MainPage.
-If you want to use embedded style files, you must specify the assemblies containing the embedded resources.
+You have to specify the **root element** like the `App` or `MainPage`.
+If you want to use embedded (s)css files files, you must specify the assemblies containing the embedded resources.
+
+Example without support for embedded (s)css files:  
+`App.xaml.cs`
+```csharp
+public App()
+{
+    XamlCSS.XamarinForms.Css.Initialize(this);
+    ...
+}
+```
+
+Example with support for embedded (s)css files:  
+`App.xaml.cs`
+```csharp
+public App()
+{
+    XamlCSS.XamarinForms.Css.Initialize(this, new[]{ typeof(TypeOfAssemblyContainingEmbeddedCssFiles).Assembly});
+    ...
+}
+```
 
 ### WPF
-Requires no extra parameters.
+Requires no extra parameters to get embedded (s)css files.
+
+Example with support for embedded (s)css files:  
+`App.xaml.cs`
+```csharp
+public App()
+{
+    XamlCSS.WPF.Css.Initialize();
+    ...
+}
+```
 
 ### UWP
 If you want to use embedded style files, you must specify the assemblies containing the embedded resources.
 
+Example with support for embedded (s)css files:  
+`App.xaml.cs`
+```csharp
+protected override void OnLaunched(LaunchActivatedEventArgs e)
+{
+    XamlCSS.UWP.Css.Initialize(new[]{ typeof(TypeOfAssemblyContainingEmbeddedCssFiles).Assembly});
+    ...
+}
+```
 
 ## Define Style with Css
 Next define a css as a string. This string could be a string in your application class:
@@ -54,7 +96,9 @@ var stylesheet = XamlCSS.CssParsing.CssParser.Parse(this.CssStyle);
 Css.SetStyleSheet(this, stylesheet);
 ```
 
-### Per XAML
+### Per XAML (Preferred for Development)
+This method allows you to use a **_live_-updating UI-designer** like the **WPF/UWP Designer** or [LiveXAML](http://www.livexaml.com/) for **Xamarin-Forms** apps.
+
 I.e in App.xaml:
 
 ```xaml
