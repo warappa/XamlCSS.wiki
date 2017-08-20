@@ -99,7 +99,7 @@ Css.SetStyleSheet(this, stylesheet);
 ### Per XAML (Preferred for Development)
 This method allows you to use a **_live_-updating UI-designer** like the **WPF/UWP Designer** or [LiveXAML](http://www.livexaml.com/) for **Xamarin-Forms** apps.
 
-I.e in App.xaml:
+I.e in App.xaml (here Xamarin-Forms):
 
 ```xaml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -134,7 +134,7 @@ I.e in App.xaml:
 </Application>
 ```
 
-### Per Xaml with Embedded Style File
+### Per Xaml with Embedded Style File (i.e. Xamarin-Forms)
 
 App.xaml
 ```xaml
@@ -172,7 +172,7 @@ Button {
 }
 ```
 
-### Page Xaml (i.e. Xamarin.Forms)
+### Page Xaml (i.e. Xamarin-Forms)
 
 ```xaml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -189,7 +189,7 @@ Button {
 </ContentPage>
 ```
 
-## Example App-Class
+## Example App-Class (Xamarin-Forms)
 The whole class looks like this
 ```csharp
 using Xamarin.Forms;
