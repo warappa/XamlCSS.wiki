@@ -1,9 +1,9 @@
 Welcome to the XamlCSS wiki!
 
-Check out the **new 2.0.0-pre1 prerelease on nuget** to get all the features described below!
-* https://www.nuget.org/packages/XamlCSS.XamarinForms/2.0.0-pre1
-* https://www.nuget.org/packages/XamlCSS.WPF/2.0.0-pre1
-* https://www.nuget.org/packages/XamlCSS.UWP/2.0.0-pre1
+Check out the **new 2.0.1 prerelease on nuget** to get all the features described below!
+* https://www.nuget.org/packages/XamlCSS.XamarinForms/2.0.1
+* https://www.nuget.org/packages/XamlCSS.WPF/2.0.1
+* https://www.nuget.org/packages/XamlCSS.UWP/2.0.1
 
 How it works
 ---
