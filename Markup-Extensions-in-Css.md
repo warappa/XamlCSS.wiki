@@ -22,7 +22,7 @@ Alternatively you can surround the markup-extensions with quoutes (single- or do
 ```css
 Button {
     Text: "{Binding Message}";
-    BackgroundColor: "{#StaticResource ApplicationBackgroundColor}";
-    FontSize: "{#DynamicResource CurrentFontSize}";
+    BackgroundColor: "{StaticResource ApplicationBackgroundColor}";
+    FontSize: "{DynamicResource CurrentFontSize}";
 }
 ```
