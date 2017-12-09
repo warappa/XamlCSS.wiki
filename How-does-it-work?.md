@@ -17,7 +17,7 @@ UI-element selection is performed with [AngleSharp](https://github.com/AngleShar
 If an element gets added or removed from the ui-hierarchy, XamlCSS detects it and checks if it matches any selectors or if it should un-apply the styles.
 
 ### Generating Styles
-Native Style-objects are generated depending on **which selector matches which type**. If more than 1 selector matches an element, a Style just for this combination of selectors and element-type is generated. The Styles get merched and saved.
+Native Style-objects are generated depending on **which selector matches which type**. If **more than 1 selector matches an element**, a style just for this combination of selectors and element-type is generated: the **styles get merged into the new one**.
 
 These Style-objects are stored in the **`ResourceDictionary `** of the application. Each Style is assigned to a style-sheet, so even if different style-sheets define the same selectors, both are retained and handled separately.
 
