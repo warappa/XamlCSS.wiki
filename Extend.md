@@ -17,5 +17,20 @@ custom|MyLabel {
    PlaceholderTextColor: #666;
 }
 ```
+
+is the same as
+
+```css
+Label {
+   TextColor: #333;
+   FontSize: 17;
+}
+
+custom|MyLabel {
+   TextColor: #333;
+   FontSize: 17;
+   PlaceholderTextColor: #666;
+}
+```
 ## Note
 Inheritance of ui-elements like in the sample is _not_ required, it works with any elements sharing some dependeny properties!
