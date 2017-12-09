@@ -12,7 +12,7 @@ Check out the **new 2.1.0 release on nuget**!
 # How It Works
 Checkout this wiki-post on how it works: [How does it work?](https://github.com/warappa/XamlCSS/wiki/How-does-it-work%3F)
 
-# Introduction Into Css For Xaml-Based UI-Frameworks
+# Introduction Into Css For Xaml
 * [Getting Started](https://github.com/warappa/XamlCSS/wiki/Getting-started)
 * [Platforms](https://github.com/warappa/XamlCSS/wiki/Platforms)
 * [Css Selectors Quick-Reference](https://github.com/warappa/XamlCSS/wiki/Css-Selectors-Quick-Reference)
