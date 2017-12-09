@@ -67,31 +67,7 @@ protected override void OnLaunched(LaunchActivatedEventArgs e)
 }
 ```
 
-## Define Style with Css
-Next define a css as a string. This string could be a string in your application class:
-```csharp
-this.CssStyle = @"
-.important
-{
-    BackgroundColor: Red;
-    FontSize: 25;
-    WidthRequest: 200;
-}
-Label
-{
-    TextColor: Red;
-    FontSize: 25;
-}
-Button
-{
-    TextColor: Blue;
-    BackgroundColor: Black;
-}
-";
-```
-
 ## Create and Apply Stylesheet
-
 
 ### Per XAML (Preferred for Development)
 This method allows you to use a **_live_-updating UI-designer** like the **WPF/UWP Designer** or [LiveXAML](http://www.livexaml.com/) for **Xamarin-Forms** apps.
@@ -130,45 +106,6 @@ I.e in App.xaml (here Xamarin-Forms):
   </Application.Resources>
 </Application>
 ```
-
-### Per Xaml with Embedded Style File (i.e. Xamarin-Forms)
-
-App.xaml
-```xaml
-<?xml version="1.0" encoding="utf-8" ?>
-<Application xmlns="http://xamarin.com/schemas/2014/forms"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:css="clr-namespace:XamlCSS;assembly=XamlCSS"
-             x:Class="App.App">
-  <Application.Resources>
-    <ResourceDictionary>
-    <css:StyleSheet x:Key="inlineStyle">
-        <css:StyleSheet.Content>
-          @import "resources/embedded-style.scss";
-        </css:StyleSheet.Content>
-      </css:StyleSheet>
-    </ResourceDictionary>
-  </Application.Resources>
-</Application>
-```
-
-resources/embedded-style.scss
-```css
-.important {
-    BackgroundColor: Red;
-    FontSize: 25;
-    WidthRequest: 200;
-}
-Label {
-    TextColor: Red;
-    FontSize: 25;
-}
-Button {
-    TextColor: Blue;
-    BackgroundColor: Black;
-}
-```
-
 ### Page Xaml (i.e. Xamarin-Forms)
 
 ```xaml
@@ -186,53 +123,12 @@ Button {
 </ContentPage>
 ```
 
-### Per Code
-Parse the style string into a stylesheet and apply it to a root element (i.e. App, MainWindow,...):
-```csharp
-var stylesheet = XamlCSS.CssParsing.CssParser.Parse(this.CssStyle);
+# See It In Action
+## Xamarin.Forms
+1. Ensure you have [LiveXAML](https://www.livexaml.com) Visual Studio addin installed
+2. Ensure you have the LiveXAML nuget-package installed folling the steps from the official site
+3. Hit F5 and run the application.
+4. Edit the xaml and/or css and see it updating in your live app.
 
-Css.SetStyleSheet(this, stylesheet);
-```
-
-## Example App-Class (Xamarin-Forms)
-The whole class looks like this
-```csharp
-using Xamarin.Forms;
-using XamlCSS.XamarinForms;
-
-namespace CssApp
-{
-    public partial class App : Application
-    {
-        public App()
-        {
-            Css.Initialize(this);
-
-            InitializeComponent();
-
-            var stylesheet = XamlCSS.CssParsing.CssParser.Parse(currentStyle);
-
-            Css.SetStyleSheet(this, stylesheet);
-        }
-
-        public string currentStyle = @"
-.important
-{
-    BackgroundColor: Red;
-    FontSize: 25;
-    WidthRequest: 200;
-}
-Label
-{
-    TextColor: Red;
-    FontSize: 25;
-}
-Button
-{
-    TextColor: Blue;
-    BackgroundColor: Black;
-}
-";
-    }
-}
-```
+## WPF/UWP
+The Xaml-samples were written in the Xamarin.Forms Xaml-dialect. Seeing the styles in WPF or UWP just needs the built-in designer. Otherwise the same steps as for Xamarin.Forms are required.
