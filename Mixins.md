@@ -2,7 +2,7 @@ Supported Version: **2.0.0-pre1 or higher**
 
 What are Mixins?
 ---
-Mixins let you reuse or **copy and paste style-declaration-blocks** from the mixins to the style-declaration-block you need them.
+Mixins let you **reuse style-declaration-blocks** from the mixins to the style-declaration-block you need them (read "_automatically copy and paste_").
 
 The Problem - Copy and Paste
 ---
