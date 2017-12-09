@@ -18,6 +18,7 @@ Checkout this wiki-post on how it works: [How does it work?](https://github.com/
 * [Css Selectors Quick-Reference](https://github.com/warappa/XamlCSS/wiki/Css-Selectors-Quick-Reference)
 * [Markup-Extensions in Css](https://github.com/warappa/XamlCSS/wiki/Markup-Extensions-in-Css)
 * [Mixins](https://github.com/warappa/XamlCSS/wiki/Mixins)
+* [Extend](https://github.com/warappa/XamlCSS/wiki/Extend)
 * [Nested Css Selectors](https://github.com/warappa/XamlCSS/wiki/Nested-Css-Selectors)
 * [Xaml Triggers in Css](https://github.com/warappa/XamlCSS/wiki/Xaml-Triggers-in-Css)
 * [Css-Imports](https://github.com/warappa/XamlCSS/wiki/Css-Imports)
