@@ -1,4 +1,4 @@
-### Troubleshooting
+### Preface
 If you have any problems or questions please see the [Troubleshooting page](https://github.com/warappa/XamlCSS/wiki/Troubleshooting) or chat at [Gitter](https://gitter.im/XamlCSS/Lobby).
 
 ## Install
