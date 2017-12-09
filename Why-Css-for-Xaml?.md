@@ -23,13 +23,13 @@ In css you **_cannot_ declare** an **instance of an object** as you can do in xa
 # Feature Comparison
 | Feature | XamlCSS | Xaml |
 |:--------|:-----|:-----|
-| **Directly** setting values | `<Button TextColor="Red">OK</Button>` | `<Button Foreground="Red">OK</Button>` |
-| Apply styles to **types** of controls | `Button { TextColor: Red; }` | `<Style TargetType="{x:Type Button}"> <Setter Property="Foreground" Value="Red" /> </Style>` |
-| **Base styles on one another** | .style1 { @extend(.styleBase); } | `<Style x:Key="style1" BasedOn="{StaticResource styleBase}">...</Style>` |
-| Apply style to one **specific control** | `#button-a { TextColor: Red; }` applied `<button id="button-a">..</button>` | `<Style x:Key="styleForButtonA">...</Style>` applied `<Button Style="{StaticResource styleForButtonA}">...</Button>` |
-| Apply styles to **categories** ("classes") of controls | `.warning { TextColor: Orange; }` applied by `<Button css:Css.Class="warning" />` | - |
+| **Directly** setting values | `<Button TextColor="Red" />` | `<Button Foreground="Red" />` |
+| Apply styles to **types** of controls | `Button { TextColor: Red; }` | `<Style TargetType="{x:Type Button}">`<br/>`<Setter Property="Foreground" Value="Red" />`<br/>`</Style>` |
+| **Base styles on one another** | `.style1 { @extend(.styleBase); }` | `<Style x:Key="style1" BasedOn="{StaticResource styleBase}">...</Style>` |
+| Apply style to one **specific control** | `#button-a { TextColor: Red; }` <br/><br/>applied<br/><br/> `<Button Name="button-a" />` | `<Style x:Key="styleForButtonA">...</Style>`<br/><br/> applied <br/><br/>`<Button Style="{StaticResource styleForButtonA}" />` |
+| Apply styles to **categories** ("classes") of controls | `.warning { TextColor: Orange; }` <br/><br/>applied <br/><br/>`<Button css:Css.Class="warning" />` | - |
 | Apply styles to **categories of specific control-types** | `Button.warning { TextColor: Orange; }` | - |
-| Consider **nesting** of controls | `.message-box .footer Button.warning { TextColor: Orange; }` | - |
+| Consider **nesting** of controls | `.message-box .footer Button.warning {`<br/>&nbsp;&nbsp;&nbsp;&nbsp;`TextColor: Orange;`<br/>`}` <br/><br/> or <br/><br/> `.message-box {`<br/>&nbsp;&nbsp;&nbsp;&nbsp;`.footer {`<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Button.warning {`<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`TextColor: Orange;`<br/> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`}`<br/> &nbsp;&nbsp;&nbsp;&nbsp;`}`<br/> `}` | - |
 | **Combine styles** from many categories | `<Button class="warning primary flat" />` | - (create style for each used combination) |
 
 Css is far more **lightweight**, **concise** and **versatile** than existing Xaml-styling.
