@@ -1,7 +1,7 @@
 # Welcome To The XamlCSS Wiki!
 
 ## "Why Css for Xaml?"
-[See the benefits](https://github.com/warappa/XamlCSS/wiki/Why-Css-for-Xaml%3F) css brings to Xaml.
+[See the benefits](https://github.com/warappa/XamlCSS/wiki/Why-XamlCSS-for-Xaml%3F) css brings to Xaml.
 
 # Nugets
 Check out the **new 2.1.0 release on nuget**!
