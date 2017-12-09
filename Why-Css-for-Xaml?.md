@@ -1,11 +1,6 @@
 TL;DR  
 **[Getting Started](https://github.com/warappa/XamlCSS/wiki/Getting-started)**
 
---------
-
-XamlCSS (S)Css vs Xaml-Styling
----
-
 # Concise
 Styling with (s)css gives a **more concise declaration of your styles**. XamlCSS even supports a **subset of SCSS** features like [selector nesting](https://github.com/warappa/XamlCSS/wiki/Nested-Css-Selectors), [css-variables](https://github.com/warappa/XamlCSS/wiki/Css-Variables) and [mixins](https://github.com/warappa/XamlCSS/wiki/Mixins). This enables you to make your declarations **even _more_ concise**.
 
@@ -20,12 +15,16 @@ Css takes into account **where inside your view-hierarchy** your element gets ad
 It also **detects that an element was added or removed**.  
 In combination with semantic selectors you can i.e. style a button differently just because it is in a `warning` dialog. And if you want to create a `dark`, a `light` and a `custom` **theme**, just **switch the css-class-name** on your root view-element and all elements **update themselves automatically**.
 
+# Support For Xaml-Features
+You can use [markup-extensions](https://github.com/warappa/XamlCSS/wiki/Markup-Extensions-in-Css) and [triggers](https://github.com/warappa/XamlCSS/wiki/Xaml-Triggers-in-Css) in your (s)css.
 
-| Feature | Html/Css | Xaml |
+In css you **_cannot_ declare** an **instance of an object** as you can do in xaml. A `Storyboard` for example must be declared as usual in a `ResourceDictionary` but then can be referenced in css with a markup-extension.
+
+| Feature | XamlCSS | Xaml |
 |:--------|:-----|:-----|
-| **Directly** setting values | `<button style="color: red"></button>` or `#button-id { color: red; }` | `<Button Foreground="Red">OK</Button>` |
-| Apply styles to **types** of controls | `button { color: red; }` | `<Style TargetType="{x:Type Button}"> <Setter Property="Foreground" Value="Red" /> </Style>` |
-| **Base styles on one another** | - (less or sass required) | `<Style BasedOn="{StaticResource baseStyle}">...</Style>` |
+| **Directly** setting values | `<Button Foreground="Red">OK</Button>` | `<Button Foreground="Red">OK</Button>` |
+| Apply styles to **types** of controls | `Button { Foreground: Red; }` | `<Style TargetType="{x:Type Button}"> <Setter Property="Foreground" Value="Red" /> </Style>` |
+| **Base styles on one another** | .style1 { @extend(.styleBase); } | `<Style x:Key="style1" BasedOn="{StaticResource styleBase}">...</Style>` |
 | Apply style to one **specific control** | `#button-a { color: red; }` applied `<button id="button-a">..</button>` | `<Style x:Key="styleForButtonA">...</Style>` applied `<Button Style="{StaticResource styleForButtonA}">...</Button>` |
 | Apply styles to **categories** ("classes") of controls | `.warning { color: orange; }` applied by `<button class="warning">...</button>` | - |
 | Apply styles to **categories of specific control-types** | `button.warning { color: orange; }` | - |
