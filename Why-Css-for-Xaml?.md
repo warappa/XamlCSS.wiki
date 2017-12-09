@@ -3,16 +3,23 @@ TL;DR
 
 --------
 
-Html/Css vs Xaml-Styling
+XamlCSS (S)Css vs Xaml-Styling
 ---
 
+# Concise
 Styling with (s)css gives a **more concise declaration of your styles**. XamlCSS even supports a **subset of SCSS** features like [selector nesting](https://github.com/warappa/XamlCSS/wiki/Nested-Css-Selectors), [css-variables](https://github.com/warappa/XamlCSS/wiki/Css-Variables) and [mixins](https://github.com/warappa/XamlCSS/wiki/Mixins). This enables you to make your declarations **even _more_ concise**.
 
+# Freely Combine Styles
 Other than vanilla Xaml-styles, css allows you to **feely combine styles** - _no_ `BasedOn` restriction.
 
+# Semantic Meaning
 **Semantic meanings** can be conveyed, i.e. is it `important`, a `warning`, a `header` or a `sub-header`?
 
-Css takes into account **where inside your view-hierarchy** your element gets added. No need to manually assigning a style. In combination with semantic selectors you can i.e. style a button differently just because it is in a `warning` dialog. And if you support a `dark`, a `light` and a `custom` **theme**, just switch the css-class-name on your root view-element.
+# Based On View-Hierarchy
+Css takes into account **where inside your view-hierarchy** your element gets added. No need to manually assigning a style.  
+It also **detects that an element was added or removed**.  
+In combination with semantic selectors you can i.e. style a button differently just because it is in a `warning` dialog. And if you want to create a `dark`, a `light` and a `custom` **theme**, just **switch the css-class-name** on your root view-element and all elements **update themselves automatically**.
+
 
 | Feature | Html/Css | Xaml |
 |:--------|:-----|:-----|
