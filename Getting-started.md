@@ -1,14 +1,17 @@
 ## Install
 Go to NuGet and install the appropriate flavor of XamlCSS:
-https://www.nuget.org/packages/XamlCSS.XamarinForms/
-https://www.nuget.org/packages/XamlCSS.WPF/  
-https://www.nuget.org/packages/XamlCSS.UWP/
+
+* Xamarin.Forms: [XamlCSS.XamarinForms](https://www.nuget.org/packages/XamlCSS.XamarinForms/)
+* WPF: [XamlCSS.WPF](https://www.nuget.org/packages/XamlCSS.WPF/)
+* UWP: [XamlCSS.UWP](https://www.nuget.org/packages/XamlCSS.UWP/)
 
 **Caution**  
 Ensure that the **version of AngleSharp** is the **_exact_ version** stated on [nuget](https://www.nuget.org/packages/XamlCSS)!
 
 ## Initialize
-Call `Css.Initialize()` somewhere in your startup code, i.e. in the App-constructor 
+Call `Css.Initialize(...)` in your startup code, _before_ the first usage of stylesheets.  
+If you use the `ResourceDictionary` in `App.xaml`, you must place the `Initialize(...)` call _before_ the `InitializeComponent()` call.
+
 Depending on the platform `Css` can be
 * `XamlCSS.XamarinForms.Css`
 * `XamlCSS.WPF.Css`
@@ -88,13 +91,7 @@ Button
 ```
 
 ## Create and Apply Stylesheet
-### Per Code
-Then parse the style into a stylesheet and apply it to a root element:
-```csharp
-var stylesheet = XamlCSS.CssParsing.CssParser.Parse(this.CssStyle);
 
-Css.SetStyleSheet(this, stylesheet);
-```
 
 ### Per XAML (Preferred for Development)
 This method allows you to use a **_live_-updating UI-designer** like the **WPF/UWP Designer** or [LiveXAML](http://www.livexaml.com/) for **Xamarin-Forms** apps.
@@ -189,6 +186,14 @@ Button {
 </ContentPage>
 ```
 
+### Per Code
+Parse the style string into a stylesheet and apply it to a root element (i.e. App, MainWindow,...):
+```csharp
+var stylesheet = XamlCSS.CssParsing.CssParser.Parse(this.CssStyle);
+
+Css.SetStyleSheet(this, stylesheet);
+```
+
 ## Example App-Class (Xamarin-Forms)
 The whole class looks like this
 ```csharp
@@ -201,9 +206,9 @@ namespace CssApp
     {
         public App()
         {
-            InitializeComponent();
-
             Css.Initialize(this);
+
+            InitializeComponent();
 
             var stylesheet = XamlCSS.CssParsing.CssParser.Parse(currentStyle);
 
