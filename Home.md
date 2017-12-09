@@ -17,6 +17,10 @@ Introduction into Css for Xaml-Based UI-Frameworks
 * [Css Selectors Quick-Reference](https://github.com/warappa/XamlCSS/wiki/Css-Selectors-Quick-Reference)
 * [Markup-Extensions in Css](https://github.com/warappa/XamlCSS/wiki/Markup-Extensions-in-Css)
 
+Troubleshooting
+---
+If you have any problems please see the [Troubleshooting page](https://github.com/warappa/XamlCSS/wiki/Troubleshooting).
+
 New in 2.0.0
 ---
 * [Mixins](https://github.com/warappa/XamlCSS/wiki/Mixins)
