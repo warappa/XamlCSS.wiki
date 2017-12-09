@@ -5,7 +5,14 @@ TL;DR
 
 Html/Css vs Xaml-Styling
 ---
-Styling Xaml-applications has always been difficult* and verbose compared to styling html-pages with css.
+
+Styling with (s)css gives a **more concise declaration of your styles**. XamlCSS even supports a **subset of SCSS** features like [selector nesting](https://github.com/warappa/XamlCSS/wiki/Nested-Css-Selectors), [css-variables](https://github.com/warappa/XamlCSS/wiki/Css-Variables) and [mixins](https://github.com/warappa/XamlCSS/wiki/Mixins). This enables you to make your declarations **even _more_ concise**.
+
+Other than vanilla Xaml-styles, css allows you to **feely combine styles** - _no_ `BasedOn` restriction.
+
+**Semantic meanings** can be conveyed, i.e. is it `important`, a `warning`, a `header` or a `sub-header`?
+
+Css takes into account **where inside your view-hierarchy** your element gets added. No need to manually assigning a style. In combination with semantic selectors you can i.e. style a button differently just because it is in a `warning` dialog. And if you support a `dark`, a `light` and a `custom` **theme**, just switch the css-class-name on your root view-element.
 
 | Feature | Html/Css | Xaml |
 |:--------|:-----|:-----|
