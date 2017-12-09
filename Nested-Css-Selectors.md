@@ -11,6 +11,10 @@ Instead of writing
     BackgroundColor: Red;
 }
 
+Button {
+    BackgroundColor: Blue;
+}
+
 .header Button {
     BackgroundColor: Green;
 }
@@ -19,6 +23,10 @@ Instead of writing
 you can write
 
 ```css
+Button {
+    BackgroundColor: Blue;
+}
+
 .header {
     BackgroundColor: Red;
     
@@ -28,11 +36,15 @@ you can write
 ```
 Ampersand-Selector
 ---
-The ampersand-selector **prefixes** the following selector with the **previous parent-selectors**.
+The ampersand-selector **inserts** the **previous parent-selectors** into the current selector.
 I.e. if you want to achive a selector `.header Button.active` just use the `&.active` under the `Button` selector.
 
 The following sample defines that a `Button` with a class `active` contained in a `.header` should have a bold text:
 ```css
+Button {
+    BackgroundColor: Blue;
+}
+
 .header {
     BackgroundColor: Red;
     
@@ -50,11 +62,39 @@ compiles to
     BackgroundColor: Red;
 }
 
+Button {
+    BackgroundColor: Blue;
+}
+
 .header Button {
     BackgroundColor: Green;
 }
 
 .header Button.active {
     FontAttributes: Bold;
+}
+```
+
+## Ampersand-Selector Anywhere
+Since 2.1.0 you can use the **ampersand _anywhere_ in the selector**. This is handy if you want to express your styling the other way round: If the current element is found in a container for example.
+
+The following scss generates the **exact same style** as the previously shown:
+
+```css
+.header {
+    BackgroundColor: Red;
+}
+
+Button {
+    BackgroundColor: Blue;
+    
+    /* if a button is in an header */
+    .header & {
+        BackgroundColor: Green;
+  
+        &.active {
+            FontAttributes: Bold;
+        }
+    }
 }
 ```
