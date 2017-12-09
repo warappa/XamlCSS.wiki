@@ -20,16 +20,17 @@ You can use [markup-extensions](https://github.com/warappa/XamlCSS/wiki/Markup-E
 
 In css you **_cannot_ declare** an **instance of an object** as you can do in xaml. A `Storyboard` for example must be declared as usual in a `ResourceDictionary` but then can be referenced in css with a markup-extension.
 
+# Feature Comparison
 | Feature | XamlCSS | Xaml |
 |:--------|:-----|:-----|
-| **Directly** setting values | `<Button Foreground="Red">OK</Button>` | `<Button Foreground="Red">OK</Button>` |
-| Apply styles to **types** of controls | `Button { Foreground: Red; }` | `<Style TargetType="{x:Type Button}"> <Setter Property="Foreground" Value="Red" /> </Style>` |
+| **Directly** setting values | `<Button TextColor="Red">OK</Button>` | `<Button Foreground="Red">OK</Button>` |
+| Apply styles to **types** of controls | `Button { TextColor: Red; }` | `<Style TargetType="{x:Type Button}"> <Setter Property="Foreground" Value="Red" /> </Style>` |
 | **Base styles on one another** | .style1 { @extend(.styleBase); } | `<Style x:Key="style1" BasedOn="{StaticResource styleBase}">...</Style>` |
-| Apply style to one **specific control** | `#button-a { color: red; }` applied `<button id="button-a">..</button>` | `<Style x:Key="styleForButtonA">...</Style>` applied `<Button Style="{StaticResource styleForButtonA}">...</Button>` |
-| Apply styles to **categories** ("classes") of controls | `.warning { color: orange; }` applied by `<button class="warning">...</button>` | - |
-| Apply styles to **categories of specific control-types** | `button.warning { color: orange; }` | - |
-| Consider **nesting** of controls | `.message-box .footer button.warning { color: orange; }` | - |
-| **Combine styles** from many categories | `<button class="warning primary flat">...</button>` | - (create style for each used combination) |
+| Apply style to one **specific control** | `#button-a { TextColor: Red; }` applied `<button id="button-a">..</button>` | `<Style x:Key="styleForButtonA">...</Style>` applied `<Button Style="{StaticResource styleForButtonA}">...</Button>` |
+| Apply styles to **categories** ("classes") of controls | `.warning { TextColor: Orange; }` applied by `<Button css:Css.Class="warning" />` | - |
+| Apply styles to **categories of specific control-types** | `Button.warning { TextColor: Orange; }` | - |
+| Consider **nesting** of controls | `.message-box .footer Button.warning { TextColor: Orange; }` | - |
+| **Combine styles** from many categories | `<Button class="warning primary flat" />` | - (create style for each used combination) |
 
 Css is far more **lightweight**, **concise** and **versatile** than existing Xaml-styling.
 This project aims to bring these features of Css to Xaml!
