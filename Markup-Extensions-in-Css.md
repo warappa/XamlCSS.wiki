@@ -4,6 +4,7 @@ Xaml supports markup-extensions to provide Xaml with values. The classic ones ar
 * Binding
 * StaticResource
 * DynamicResource
+
 Markup-extensions can be invoked in css by writing `#<name-of-markup-extension>`.
 
 I.e. you have a button which you want to 
