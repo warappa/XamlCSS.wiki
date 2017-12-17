@@ -200,8 +200,8 @@ Add an xml-namespace `cssWPF` to your xaml-file refering to `XamlCSS.WPF` namesp
 
 Use the stylesheet by setting the property `cssWPF:Css.StyleSheet` to the stylesheet defined in `App.xaml` called `inlineStyle`. Now the stylesheet applies the matching styles to all elements.
 
-> Current Limitation - Workaround
-> Currently *only one* element can have a stylesheet attached through `cssWPF:Css.StyleSheet`. If you want to use an application style *on many windows*, you have to create a new stylesheet on each window which **imports the application stylesheet**. The following sample does that.
+> Current Limitation  
+> Currently _only_ **one** element can have a stylesheet attached through `cssWPF:Css.StyleSheet`. If you want to use an application style on **_many_ windows**, you have to create a new stylesheet on each window which **imports the application stylesheet** (`@import "inlineStyle";`). As it **breaks live preview**, the following sample ommits that.
 
 ```xaml
 <Window x:Class="XamlCSSTestApp.MainWindow"
@@ -214,15 +214,8 @@ Use the stylesheet by setting the property `cssWPF:Css.StyleSheet` to the styles
         xmlns:cssWPF="clr-namespace:XamlCSS.WPF;assembly=XamlCSS.WPF"
         mc:Ignorable="d"
         Title="MainWindow" Height="350" Width="525"
-        cssWPF:Css.StyleSheet="{DynamicResource windowStyle}"
+        cssWPF:Css.StyleSheet="{StaticResource inlineStyle}"
         >
-    <Window.Resources>
-        <css:StyleSheet x:Key="windowStyle">
-            <css:StyleSheet.Content>
-                @import "inlineStyle";
-            </css:StyleSheet.Content>
-        </css:StyleSheet>
-    </Window.Resources>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>
