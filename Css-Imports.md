@@ -1,15 +1,19 @@
 # Importing External Stylesheets
-Import a **file** or **embedded resource** by using the `@import "<source>";` statement. You can use this statement in every css file to **share variables, mixins or style-declarations**.
+Import a **file**, an application resource (in ResourceDictionary) or **embedded resource** by using the `@import "<source>";` statement. You can use this statement in every css file to **share variables, mixins or style-declarations**.
 
 #### Files
 Write the relative path with **forward-slashes** or **double backward slashes**, i.e.  
-`a/relative/path.scss` or  
-`a\\relative\\path.scss`
+`@import "a/relative/path.scss";` or  
+`@import "a\\relative\\path.scss";`
+
+#### Application Resource in ResourceDictionary
+Write the key of the resource into the quotes.  
+`@import "applicationResourceKey";`
 
 #### Embedded Resource
 Include the "path" of the embedded resource. If the file `embedded-style.scss` was placed in the folder `my/resource/path`, then the correct path is  
-`my/resource/path/embedded-style.scss` or  
-`my\\resource\\path\\embedded-style.scss`.
+`@import "my/resource/path/embedded-style.scss";` or  
+`@import "my\\resource\\path\\embedded-style.scss";`.
 
 ###### Notice
 Don't forget to set the **Build Action** of the (s)css-file to **"Embedded Resource"**.
@@ -28,5 +32,6 @@ Most of the time the **assembly** containing the **embedded (s)css-file** is the
 # Sample
 ```css
 @import "My/Relative/path.scss";
+@import "applicationResourceKey";
 @import "My/Resource/Path/EmbeddedStyle.scss";
 ```
