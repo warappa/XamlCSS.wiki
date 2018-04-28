@@ -10,6 +10,9 @@ In Visual Studio create a **WPF-Application** project named `XamlCSSTestApp`.
 # Install
 Search for **XamlCSS.WPF** in **NuGet Package Manager** and install the newest version.
 
+> Caution  
+> On XamlCSS 2.1.0 and lower, ensure that the version of AngleSharp is the exact version stated on [nuget](https://www.nuget.org/packages/XamlCSS/)!
+
 # Initialize
 Call `XamlCSS.WPF.Css.Initialize()` in your startup code, **_before_** the first usage of stylesheets.  
 If you use the **`ResourceDictionary`** in `App.xaml`, you must place the `Initialize(...)` call **_before_** the `InitializeComponent()` call.
