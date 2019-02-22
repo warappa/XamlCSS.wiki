@@ -4,10 +4,10 @@
 [See the benefits](https://github.com/warappa/XamlCSS/wiki/Why-XamlCSS-for-Xaml%3F) css brings to Xaml.
 
 # Nugets
-Check out the **new 2.1.0 release on nuget**!
-* https://www.nuget.org/packages/XamlCSS.XamarinForms/2.1.0
-* https://www.nuget.org/packages/XamlCSS.WPF/2.1.0
-* https://www.nuget.org/packages/XamlCSS.UWP/2.1.0
+Check out the **new 2.2.0 release on nuget**!
+* https://www.nuget.org/packages/XamlCSS.XamarinForms/2.2.0
+* https://www.nuget.org/packages/XamlCSS.WPF/2.2.0
+* https://www.nuget.org/packages/XamlCSS.UWP/2.2.0
 
 # How It Works
 Checkout this wiki-post on how it works: [How does it work?](https://github.com/warappa/XamlCSS/wiki/How-does-it-work%3F)
