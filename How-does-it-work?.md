@@ -12,7 +12,7 @@ XamlCSS is divided into 4 areas:
 Parsing is done using a **handwritten css-parser** to support the special css-syntax-features required to set all kinds of Xaml properties. During parsing, **also preprocessing is done** like replacing **css-variables** and included **mixins**, and **converting nested style-selectors** into "flat" style-selectors.
 
 ### Element-Matching
-UI-element selection is performed with [AngleSharp](https://github.com/AngleSharp/AngleSharp), which lets you run css-selections on hierarchies of elements at decent performance.
+UI-element selection is performed with a custom selection-engine, which lets you run css-selections on hierarchies of elements at decent performance.
 
 If an element gets added or removed from the ui-hierarchy, XamlCSS detects it and checks if it matches any selectors or if it should un-apply the styles.
 
