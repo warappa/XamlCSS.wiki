@@ -21,6 +21,10 @@
 * If it should be loaded from a **file**: Is the file **under the given path** and **accessible**?
 
 # "Method RemoveAttribute does not have an implementation"
+XamlCSS 2.2.0 or higher:  
+This error is obsolete as of XamlCSS 2.2.0 as AngleSharp is no longer used!
+
+XamlCSS 2.1.0 or lower:  
 Please check if the **version of AngleSharp** is the **_exact_ version** that is listed on [nuget](https://www.nuget.org/packages/XamlCSS)  
 For **XamlCSS 2.0.1** it is **AngleSharp 0.9.8** (this can change in future versions).
 
