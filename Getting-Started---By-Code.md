@@ -5,9 +5,6 @@ Go to NuGet and install the appropriate flavor of XamlCSS:
 * WPF: [XamlCSS.WPF](https://www.nuget.org/packages/XamlCSS.WPF/)
 * UWP: [XamlCSS.UWP](https://www.nuget.org/packages/XamlCSS.UWP/)
 
-**Caution**  
-Ensure that the **version of AngleSharp** is the **_exact_ version** stated on [nuget](https://www.nuget.org/packages/XamlCSS)!
-
 ## Initialize
 Call `Css.Initialize(...)` in your startup code, _before_ the first usage of stylesheets.  
 If you use the `ResourceDictionary` in `App.xaml`, you must place the `Initialize(...)` call _before_ the `InitializeComponent()` call.
