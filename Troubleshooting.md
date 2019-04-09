@@ -1,4 +1,19 @@
-# General: Designer/Previewer Doesn't Update
+# Xamarin.Forms: ViewCells Are Not Styled
+ViewCells need a workaround to be recognized by XamlCSS. Use the `VisualTreeCell.Include` attached property to "connect" the ViewCell to XamlCSS' UI tree.
+
+```XAML
+<ListView ItemsSource="{Binding Items}">
+    <ListView.ItemTemplate>
+        <DataTemplate>
+            <ViewCell cssXF:VisualTreeCell.Include="true" cssXF:Css.Class="listViewItem">
+                ...
+            </ViewCell>
+         </DataTemplate>
+    </ListView.ItemTemplate>
+</ListView>
+```
+
+# WPF/UWP/Xamarin.Forms (using LiveXAML): Designer/Previewer Doesn't Update
 * Check if there are any errors in your css (wrong selector, wrong variable-name,...)
 * Is your style defined as an resource in xaml so LiveXAML can pick is up?
 * Use "divide and conquer" until the view updates again
