@@ -5,7 +5,7 @@ ViewCells need a workaround to be recognized by XamlCSS. Use the `VisualTreeCell
 <ListView ItemsSource="{Binding Items}">
     <ListView.ItemTemplate>
         <DataTemplate>
-            <ViewCell cssXF:VisualTreeCell.Include="true" cssXF:Css.Class="listViewItem">
+            <ViewCell cssXF:VisualTreeCell.Include="true">
                 ...
             </ViewCell>
          </DataTemplate>
