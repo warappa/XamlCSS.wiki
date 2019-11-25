@@ -22,7 +22,7 @@ or
             </ContentView>
          </DataTemplate>
     </CollectionView.ItemTemplate>
-</CollectionView >
+</CollectionView>
 ```
 # WPF/UWP/Xamarin.Forms (using LiveXAML): Designer/Previewer Doesn't Update
 * Check if there are any errors in your css (wrong selector, wrong variable-name,...)
